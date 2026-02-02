@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Inventory System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2>Inventory System</h2>
+            <div class="user-dropdown">
+                <button class="dropdown-toggle" onclick="toggleDropdown()">
+                    <span id="userDisplay"></span>
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="#" onclick="logout(); return false;">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="tabs-header">
+            <button class="tab-link active" onclick="showTab('products')">Products</button>
+            <button class="tab-link" onclick="showTab('categories')">Categories</button>
+        </div>
+
+        <div class="content-wrapper">
+            <div id="productsTab" class="tab-content">
+                <div class="content-header">
+                    <h3>Product(s)</h3>
+                    <button onclick="showProductForm()" class="btn btn-add">+ Add Product</button>
+                </div>
+
+                <div class="search-section">
+                    <div class="search-bar">
+                        <input type="text" id="productSearch" placeholder="Search products...">
+                        <button onclick="searchProducts()" class="btn btn-search">Search</button>
+                    </div>
+                    <div class="filter-row">
+                        <select id="categoryFilter" onchange="filterProducts()">
+                            <option value="">All Categories</option>
+                        </select>
+                        <select id="stockFilter" onchange="filterProducts()">
+                            <option value="">All Stock Levels</option>
+                            <option value="low">Low Stock (&lt; 10)</option>
+                            <option value="medium">Medium Stock (10-50)</option>
+                            <option value="high">High Stock (&gt; 50)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th onclick="sortTable('sku')" class="sortable">SKU <span class="sort-icon">⇅</span></th>
+                                <th onclick="sortTable('name')" class="sortable">NAME <span class="sort-icon">⇅</span></th>
+                                <th onclick="sortTable('category')" class="sortable">CATEGORY <span class="sort-icon">⇅</span></th>
+                                <th onclick="sortTable('price')" class="sortable">PRICE <span class="sort-icon">⇅</span></th>
+                                <th onclick="sortTable('stock')" class="sortable">STOCK <span class="sort-icon">⇅</span></th>
+                                <th>IMAGE</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="categoriesTab" class="tab-content" style="display:none;">
+                <div class="content-header">
+                    <h3>Category(s)</h3>
+                    <button onclick="showCategoryForm()" class="btn btn-add">+ Add Category</button>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="categorySearch" placeholder="Search categories...">
+                    <button onclick="searchCategories()" class="btn btn-search">Search</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th onclick="sortCategoryTable('name')" class="sortable">NAME <span class="sort-icon">⇅</span></th>
+                                <th onclick="sortCategoryTable('description')" class="sortable">DESCRIPTION <span class="sort-icon">⇅</span></th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoriesTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/product.js"></script>
+    <script src="js/category.js"></script>
+</body>
+</html>
